@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Coordinación de voluntarios",
+    "slug": "coordinacion-voluntarios",
+    "scheme": "volunteer-coordination",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "web": { "bundler": "metro", "output": "static" },
+    "experiments": { "typedRoutes": true }
+  }
+}
