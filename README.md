@@ -11,9 +11,9 @@ Base inicial para una aplicación que ayude a coordinar voluntarios y cronograma
 
 ## Requisitos
 
-- Node.js 22.13 o posterior, requerido por Expo SDK 59.
+- Node.js 22.13 o posterior, requerido por Expo SDK 58.
 - npm.
-- Python 3.11 o posterior y `venv`.
+- Python 3.11 o posterior y `uv`.
 - Git.
 
 ## Frontend
@@ -30,28 +30,26 @@ Comandos directos: `npm run android`, `npm run ios`, `npm run web`. Comprueba ti
 
 ## Backend
 
+Se utiliza `uv` para resolver, sincronizar y ejecutar el entorno del backend.
+
 Windows PowerShell:
 
 ```powershell
 cd apps/api
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-uvicorn app.main:app --reload
+uv sync --extra dev
+uv run --extra dev uvicorn app.main:app --reload
 ```
 
 Ubuntu:
 
 ```bash
 cd apps/api
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-uvicorn app.main:app --reload
+uv sync --extra dev
+uv run --extra dev uvicorn app.main:app --reload
 ```
 
 Health check: `GET http://127.0.0.1:8000/health`. Documentación interactiva: `/docs`.
-Pruebas: `python -m pytest` (desde `apps/api`); lint y tipos: `ruff check .` y `mypy app`.
+Pruebas, lint y tipos (desde `apps/api`): `uv run --extra dev pytest`, `uv run --extra dev ruff check .` y `uv run --extra dev mypy app`.
 
 ## Configuración
 

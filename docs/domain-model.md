@@ -44,4 +44,13 @@ erDiagram
 
 Una persona puede tener membresías múltiples. Un usuario puede vincularse con una persona opcionalmente. La asignación debe poder validarse contra todas las membresías y eventos solapados, aunque cada evento tenga un ministerio responsable.
 
-Pendiente: identidad compartida de roles, zona horaria, límites de vigencia, borrado/retención, estados del cronograma, historial de asignaciones y formato de reglas. No asumir claves, cardinalidades o políticas finales sin validar los flujos.
+## Preguntas ABIERTAS
+
+- ¿`Schedule` será global para todos los ministerios o habrá uno por ministerio? ¿Qué período abarca cada cronograma?
+- ¿Una persona puede tener dos roles en el mismo evento?
+- ¿Los roles se comparten entre ministerios o se definen dentro de cada uno?
+- ¿Qué zona horaria, límites de vigencia y políticas de borrado/retención corresponden?
+- ¿Qué estados tendrá un cronograma y cómo se conserva el historial de asignaciones?
+- ¿Qué formato y alcance tendrán las restricciones y preferencias?
+
+No asumir claves, cardinalidades ni políticas finales sin validar los flujos.

@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, layout, spacing, typography } from '@/theme/tokens';
 
 const demoAssignments = [
@@ -11,57 +12,59 @@ export function HomeScreen() {
   const isWide = width >= 760;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
-      <View style={[styles.shell, isWide && styles.wideShell]}>
-        {isWide && (
-          <View style={styles.sidebar}>
-            <Text style={styles.brandMark}>VC</Text>
-            <Text style={styles.brand}>Voluntarios</Text>
-            <View style={styles.navActive}><Text style={styles.navActiveText}>Resumen</Text></View>
-            <Text style={styles.navItem}>Mi cronograma</Text>
-            <Text style={styles.navItem}>Ministerios</Text>
-            <Text style={styles.demoNote}>Vista de demostración</Text>
-          </View>
-        )}
-        <View style={styles.main}>
-          <View style={styles.header}>
-            <View>
-              <Text style={styles.eyebrow}>ESPACIO PERSONAL</Text>
-              <Text style={styles.title}>Hola, Alex</Text>
+    <SafeAreaView style={styles.page}>
+      <ScrollView contentContainerStyle={styles.pageContent}>
+        <View style={[styles.shell, isWide && styles.wideShell]}>
+          {isWide && (
+            <View style={styles.sidebar}>
+              <Text style={styles.brandMark}>VC</Text>
+              <Text style={styles.brand}>Voluntarios</Text>
+              <View style={styles.navActive}><Text style={styles.navActiveText}>Resumen</Text></View>
+              <Text style={styles.navItem}>Mi cronograma</Text>
+              <Text style={styles.navItem}>Ministerios</Text>
+              <Text style={styles.demoNote}>Vista de demostración</Text>
             </View>
-            {!isWide && <Text style={styles.avatar}>A</Text>}
-            {isWide && <View style={styles.profile}><Text style={styles.avatar}>A</Text><Text style={styles.profileName}>Alex Rivera</Text></View>}
-          </View>
-          <View style={styles.intro}>
-            <Text style={styles.introTitle}>Tus próximos servicios</Text>
-            <Text style={styles.introBody}>Una mirada clara a lo que viene esta semana.</Text>
-          </View>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Próximos compromisos</Text>
-            <Text style={styles.demoBadge}>DATOS DE EJEMPLO</Text>
-          </View>
-          <View style={[styles.cards, isWide && styles.cardsWide]}>
-            {demoAssignments.map((item) => (
-              <View key={`${item.date}-${item.title}`} style={styles.card}>
-                <View style={styles.dateBlock}><Text style={styles.dateDay}>{item.day}</Text><Text style={styles.dateNumber}>{item.date}</Text><Text style={styles.dateMonth}>{item.month}</Text></View>
-                <View style={styles.cardBody}>
-                  <Text style={styles.eventTitle}>{item.title}</Text>
-                  <Text style={styles.eventMeta}>{item.time}</Text>
-                  <View style={styles.ministryPill}><Text style={styles.ministryText}>{item.ministry}</Text></View>
-                </View>
-                <Text style={styles.chevron}>›</Text>
+          )}
+          <View style={styles.main}>
+            <View style={styles.header}>
+              <View>
+                <Text style={styles.eyebrow}>ESPACIO PERSONAL</Text>
+                <Text style={styles.title}>Hola, Alex</Text>
               </View>
-            ))}
+              {!isWide && <Text style={styles.avatar}>A</Text>}
+              {isWide && <View style={styles.profile}><Text style={styles.avatar}>A</Text><Text style={styles.profileName}>Alex Rivera</Text></View>}
+            </View>
+            <View style={styles.intro}>
+              <Text style={styles.introTitle}>Tus próximos servicios</Text>
+              <Text style={styles.introBody}>Una mirada clara a lo que viene esta semana.</Text>
+            </View>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Próximos compromisos</Text>
+              <Text style={styles.demoBadge}>DATOS DE EJEMPLO</Text>
+            </View>
+            <View style={[styles.cards, isWide && styles.cardsWide]}>
+              {demoAssignments.map((item) => (
+                <View key={`${item.date}-${item.title}`} style={styles.card}>
+                  <View style={styles.dateBlock}><Text style={styles.dateDay}>{item.day}</Text><Text style={styles.dateNumber}>{item.date}</Text><Text style={styles.dateMonth}>{item.month}</Text></View>
+                  <View style={styles.cardBody}>
+                    <Text style={styles.eventTitle}>{item.title}</Text>
+                    <Text style={styles.eventMeta}>{item.time}</Text>
+                    <View style={styles.ministryPill}><Text style={styles.ministryText}>{item.ministry}</Text></View>
+                  </View>
+                  <Text style={styles.chevron}>›</Text>
+                </View>
+              ))}
+            </View>
+            <View style={styles.infoPanel}>
+              <Text style={styles.infoHeading}>Tu disponibilidad</Text>
+              <Text style={styles.infoText}>Cuando esté habilitada, podrás compartir los días en los que puedes servir desde aquí.</Text>
+              <Text style={styles.infoLink}>Función de demostración · Próximamente</Text>
+            </View>
+            <Text style={styles.footer}>Esta pantalla muestra contenido ficticio. Todavía no representa cronogramas reales.</Text>
           </View>
-          <View style={styles.infoPanel}>
-            <Text style={styles.infoHeading}>Tu disponibilidad</Text>
-            <Text style={styles.infoText}>Cuando esté habilitada, podrás compartir los días en los que puedes servir desde aquí.</Text>
-            <Text style={styles.infoLink}>Función de demostración · Próximamente</Text>
-          </View>
-          <Text style={styles.footer}>Esta pantalla muestra contenido ficticio. Todavía no representa cronogramas reales.</Text>
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 

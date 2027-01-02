@@ -1,25 +1,25 @@
 # Hoja de ruta
 
-## Etapa 1 — Cimientos (actual)
+## 1. Relevamiento
 
-Documentación, estructura Expo/FastAPI, health check, pantalla de demostración y pruebas mínimas.
+Entender los procesos actuales, usuarios, calendario y necesidades de coordinación sin inventar cantidades ni reglas.
 
-## Etapa 2 — Validar dominio y experiencia
+## 2. Dominio y arquitectura
 
-Revisar relaciones, roles, alcance de reglas, calendario, permisos y flujos con usuarios de la iglesia. Diseñar navegación responsive antes de implementar módulos.
+Validar relaciones, roles, alcance de reglas, calendario, permisos y flujos. Mantener las preguntas abiertas del modelo sin resolverlas por anticipado.
 
-## Etapa 3 — Persistencia y API
+## 3. Optimizador CP-SAT con datos ficticios
 
-Definir esquema PostgreSQL y migraciones después de validar el dominio. Implementar autenticación/autorización y módulos incrementales.
+Construir y probar el modelo matemático de forma independiente con escenarios sintéticos. Explicar factibilidad, restricciones duras y penalizaciones; todavía sin persistencia, API de negocio ni UI funcional.
 
-## Etapa 4 — Cronogramas
+## 4. Aplicación
 
-Implementar eventos, membresías, disponibilidad, propuestas y aprobación. Introducir OR-Tools CP-SAT con restricciones y diagnósticos de factibilidad.
+Implementar persistencia, API de negocio y pantallas de manera incremental a partir del dominio validado. Integrar las propuestas del optimizador.
 
-## Etapa 5 — Cambios operativos
+## 5. IA e integraciones
 
-Validación local de reemplazos, excepciones explícitas y auditoría inmutable suficiente para rastreo.
+Incorporar interpretación de lenguaje natural con validación y confirmación humana; evaluar integraciones externas con requisitos concretos.
 
-## Etapa futura — Lenguaje natural e integraciones
+## 6. Validación real
 
-Evaluar LLM, Google Sheets, WhatsApp y notificaciones solo con requisitos concretos, políticas de privacidad y confirmación humana.
+Validar con usuarios y datos reales autorizados, revisar resultados, accesibilidad, privacidad y operación antes de ampliar el uso.
