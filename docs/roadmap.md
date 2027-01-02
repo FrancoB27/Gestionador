@@ -14,7 +14,7 @@ Construir y probar el modelo matemático de forma independiente con escenarios s
 
 ## 4. Aplicación
 
-Implementar persistencia, API de negocio y pantallas de manera incremental a partir del dominio validado. Integrar las propuestas del optimizador.
+Implementar persistencia, API de negocio y pantallas de manera incremental a partir del dominio validado. Integrar las propuestas del optimizador. Gestionar reemplazos con validación local, sin reoptimizar las asignaciones de otras personas; registrar las excepciones autorizadas con su motivo y auditar los cambios.
 
 ## 5. IA e integraciones
 
