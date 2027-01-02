@@ -11,7 +11,7 @@ Base inicial para una aplicación que ayude a coordinar voluntarios y cronograma
 
 ## Requisitos
 
-- Node.js 22.13 o posterior, requerido por Expo SDK 58.
+- Node.js 22.13 o posterior, requerido por Expo SDK 58.1.5.
 - npm.
 - Python 3.11 o posterior y `uv`.
 - Git.
